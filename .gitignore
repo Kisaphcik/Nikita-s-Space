@@ -13,9 +13,18 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# environment variables and local secrets
 .env
-.env.production
+.env.*
+!.env.example
+!.env.*.example
+.npmrc.local
+
+# private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
 
 # macOS-specific files
 .DS_Store
