@@ -2,10 +2,9 @@
 const navigation = [
     { label: 'Обо мне', href: `${import.meta.env.BASE_URL}about/` },
     { label: 'Дневник', href: `${import.meta.env.BASE_URL}journal/` },
+    { label: 'Интересы', href: `${import.meta.env.BASE_URL}interests/` },
     { label: 'Проекты', href: `${import.meta.env.BASE_URL}projects/` },
-    { label: 'Достижения', href: `${import.meta.env.BASE_URL}milestones/` },
-    { label: 'Цели', href: `${import.meta.env.BASE_URL}goals/` },
-    { label: 'Знания', href: `${import.meta.env.BASE_URL}knowledge/` },
+    { label: 'Планы', href: `${import.meta.env.BASE_URL}goals/` },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -16,7 +15,7 @@ const currentPath = Astro.url.pathname;
         <img class="brand-icon" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" aria-hidden="true" />
         <span class="brand-copy">
             <span class="brand-name">NIKITA’S SPACE</span>
-            <span class="brand-description">PERSONAL DIGITAL ARCHIVE</span>
+            <span class="brand-description">МОЁ МЕСТО В ИНТЕРНЕТЕ</span>
         </span>
     </a>
 
@@ -33,7 +32,7 @@ const currentPath = Astro.url.pathname;
 
     <div class="header-meta">
         <span class="status-indicator" aria-hidden="true"></span>
-        <span class="status-label">PRIVATE SPACE</span>
+        <span class="status-label">JUST MY SPACE</span>
         <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-navigation" aria-expanded="false">
             <span></span><span></span>
         </button>
