@@ -13,8 +13,11 @@ const currentPath = Astro.url.pathname;
 
 <header class="header">
     <a href={`${import.meta.env.BASE_URL}/`} class="brand" aria-label="Nikita's Space — главная">
-        <span class="brand-name">NIKITA’S SPACE</span>
-        <span class="brand-description">PERSONAL DIGITAL ARCHIVE</span>
+        <img class="brand-icon" src={`${import.meta.env.BASE_URL}/logo.svg`} alt="" aria-hidden="true" />
+        <span class="brand-copy">
+            <span class="brand-name">NIKITA’S SPACE</span>
+            <span class="brand-description">PERSONAL DIGITAL ARCHIVE</span>
+        </span>
     </a>
 
     <nav class="navigation" id="primary-navigation" aria-label="Основная навигация">
@@ -59,7 +62,9 @@ const currentPath = Astro.url.pathname;
 
 <style>
     .header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 88px; border-bottom: 1px solid var(--color-border); }
-    .brand { display: flex; flex: 0 0 auto; flex-direction: column; gap: 5px; text-decoration: none; }
+    .brand { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-icon { display: block; width: 34px; height: 30px; object-fit: contain; filter: brightness(0) saturate(100%); }
+    .brand-copy { display: flex; flex-direction: column; gap: 5px; }
     .brand-name { color: var(--color-text); font-family: var(--font-sans); font-size: 13px; font-weight: 650; letter-spacing: .13em; }
     .brand-description { color: var(--color-muted); font-size: 9px; letter-spacing: .12em; }
     .navigation { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
