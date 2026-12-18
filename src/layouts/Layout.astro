@@ -14,7 +14,7 @@ interface Props {
 
 const {
     title = "Nikita's Space",
-    description = 'Личный сайт Никиты: проекты на Python, программирование, математика, естественные науки и изучение языков.',
+    description = 'Небольшой личный сайт Никиты: жизнь, мысли, увлечения, заметки и вещи, которые хочется сохранить.',
     noindex = false,
     image = '/og-image.png',
     ogType = 'website',
@@ -24,7 +24,7 @@ const pageTitle = title === "Nikita's Space" ? title : `${title} — Nikita's Sp
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(image, Astro.site);
 const robotsContent = noindex ? 'noindex, follow' : 'index, follow';
-const siteDescription = 'Личный сайт Никиты о программировании, математике, естественных науках, языках и собственных проектах.';
+const siteDescription = 'Личный сайт Никиты о жизни, мыслях, событиях, увлечениях и маленьких открытиях.';
 
 const structuredData = {
     '@context': 'https://schema.org',
