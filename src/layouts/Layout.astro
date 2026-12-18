@@ -7,14 +7,54 @@ import Footer from '../components/Footer.astro';
 interface Props {
     title?: string;
     description?: string;
+    noindex?: boolean;
 }
 
 const {
     title = "Nikita's Space",
-    description = 'Личное цифровое пространство Никиты: мысли, проекты, знания и открытия.',
+    description = 'Личный сайт Никиты: проекты на Python, программирование, математика, естественные науки и изучение языков.',
+    noindex = false,
 } = Astro.props;
 
 const pageTitle = title === "Nikita's Space" ? title : `${title} — Nikita's Space`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const robotsContent = noindex ? 'noindex, follow' : 'index, follow';
+const siteDescription = 'Личный сайт Никиты о программировании, математике, естественных науках, языках и собственных проектах.';
+
+const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebSite',
+            '@id': 'https://blog.n-kisapov.ru/#website',
+            url: 'https://blog.n-kisapov.ru/',
+            name: "Nikita's Space",
+            description: siteDescription,
+            inLanguage: 'ru-RU',
+            publisher: { '@id': 'https://blog.n-kisapov.ru/#person' },
+        },
+        {
+            '@type': 'WebPage',
+            '@id': `${canonicalURL.href}#webpage`,
+            url: canonicalURL.href,
+            name: pageTitle,
+            description,
+            isPartOf: { '@id': 'https://blog.n-kisapov.ru/#website' },
+            inLanguage: 'ru-RU',
+        },
+        {
+            '@type': 'Person',
+            '@id': 'https://blog.n-kisapov.ru/#person',
+            name: 'Никита',
+            url: 'https://blog.n-kisapov.ru/about/',
+            sameAs: [
+                'https://github.com/Kisaphcik',
+                'https://t.me/PewXDPew',
+                'https://www.instagram.com/nikkthers/',
+            ],
+        },
+    ],
+};
 ---
 
 <!doctype html>
@@ -23,15 +63,30 @@ const pageTitle = title === "Nikita's Space" ? title : `${title} — Nikita's Sp
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
+        <meta name="robots" content={robotsContent} />
         <meta name="theme-color" content="#f7f6f2" />
         <meta name="generator" content={Astro.generator} />
 
         <title>{pageTitle}</title>
+        <link rel="canonical" href={canonicalURL.href} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Nikita's Space" />
+        <meta property="og:locale" content="ru_RU" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalURL.href} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
 
         <link rel="icon" type="image/x-icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
         <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}logo.svg`} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     </head>
 
     <body>
