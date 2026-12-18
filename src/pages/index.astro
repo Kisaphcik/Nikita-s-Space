@@ -1,11 +1,68 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Главная">
+    <section class="home">
+        <p class="eyebrow">PERSONAL DIGITAL ARCHIVE · EST. 2026</p>
+
+        <h1>
+            Пространство<br />
+            для <span>любопытства.</span>
+        </h1>
+
+        <p class="description">
+            Моё личное пространство в интернете.
+            Место, где собираются мысли, знания, проекты
+            и всё, что хочется сохранить.
+        </p>
+
+        <a href="/about/" class="intro-link">
+            Немного обо мне ↗
+        </a>
+    </section>
 </Layout>
+
+<style>
+    .home {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 100px 24px;
+    }
+
+    .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: #99958d;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(52px, 9vw, 88px);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+        color: #292822;
+    }
+
+    h1 span {
+        color: #9b8063;
+        font-style: italic;
+    }
+
+    .description {
+        max-width: 460px;
+        font-size: 16px;
+        line-height: 1.9;
+        color: #77736b;
+    }
+
+    .intro-link {
+        display: inline-block;
+        margin-top: 24px;
+        color: #51483d;
+        text-decoration: none;
+        border-bottom: 1px solid #b9a58c;
+        padding-bottom: 5px;
+    }
+</style>

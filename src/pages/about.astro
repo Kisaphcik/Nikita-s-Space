@@ -1,0 +1,605 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/my_photo.webp';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+    title="Обо мне"
+    description="Я Никита. Изучаю программирование, математику и естественные науки, учу языки и собираю идеи в своём цифровом архиве."
+>
+    <article class="about-page">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-line"></span> ABOUT THE AUTHOR <span class="eyebrow-index">№ 001</span></p>
+
+                <h1>Привет,<br />я <em>Никита.</em></h1>
+
+                <p class="hero-lead">
+                    Студент, программист и человек с бесконечным списком
+                    вопросов к окружающему миру.
+                </p>
+
+                <p class="hero-description">
+                    Мне нравится разбираться, как всё устроено: почему
+                    работают математические идеи, как законы физики
+                    описывают реальность и каким образом несколько строк
+                    кода превращаются в нечто большее. А ещё — открывать
+                    новые языки, культуры и способы смотреть на привычные вещи.
+                </p>
+
+                <a class="text-link" href="#story">
+                    Немного моей истории <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+
+            <figure class="portrait">
+                <div class="portrait-frame">
+                    <Image
+                        src={portrait}
+                        alt="Портрет Никиты"
+                        width={760}
+                        format="webp"
+                        quality={82}
+                        sizes="(max-width: 760px) 100vw, 42vw"
+                    />
+                </div>
+                <figcaption>
+                    <span>НИКИТА</span>
+                    <span>ЛИЧНЫЙ АРХИВ · 2026</span>
+                </figcaption>
+            </figure>
+        </header>
+
+        <div class="page-divider">
+            <span>НЕМНОГО КОНТЕКСТА</span>
+            <span>ЧЕРНОВИК МОЕЙ ИСТОРИИ</span>
+        </div>
+
+        <div class="story" id="story">
+            <aside class="story-aside">
+                <p class="eyebrow">01 / THE STORY</p>
+                <p class="aside-note">
+                    Не линейная биография, а несколько вещей,
+                    которые многое объясняют обо мне.
+                </p>
+            </aside>
+
+            <div class="story-content">
+                <section class="story-section">
+                    <h2>Мне всегда было интересно, <em>почему.</em></h2>
+                    <p>
+                        Мне недостаточно просто увидеть, что что-то работает.
+                        Гораздо интереснее добраться до принципа, который
+                        за этим стоит. Почему алгоритм находит решение?
+                        Откуда берётся математическая закономерность?
+                        Можно ли описать сложную систему несколькими простыми правилами?
+                    </p>
+                    <p>
+                        Именно такой интерес постепенно привёл меня к
+                        программированию и математике. Со временем к ним
+                        добавились физика, химия, логика и другие области,
+                        в которых можно не только запоминать факты,
+                        но и самостоятельно выстраивать понимание.
+                    </p>
+                </section>
+
+                <section class="story-section">
+                    <h2>Технологии — способ <em>создавать.</em></h2>
+                    <p>
+                        Я учусь на направлении, связанном с математическим
+                        обеспечением и администрированием информационных систем.
+                        Мне близка идея соединять строгую логику с практикой:
+                        проектировать программы, разбираться в архитектуре
+                        и превращать абстрактные идеи в работающие инструменты.
+                    </p>
+                    <p>
+                        Особенно меня интересуют искусственный интеллект,
+                        алгоритмы, устройство программных систем и
+                        математические основы вычислений. Мне нравится
+                        экспериментировать с инструментами и собирать
+                        собственные небольшие проекты — от утилит
+                        до приложений для повседневной жизни.
+                    </p>
+                </section>
+
+                <section class="story-section">
+                    <h2>Учиться — значит расширять <em>горизонт.</em></h2>
+                    <p>
+                        Помимо технических дисциплин, я изучаю английский
+                        и японский языки. Язык для меня — не только набор
+                        правил и слов, но и возможность приблизиться
+                        к другой культуре, литературе и образу мышления.
+                    </p>
+                    <p>
+                        Мне интересна Япония, её история и культура,
+                        а также возможность однажды продолжить академический
+                        путь в международной научной среде. Поэтому изучение
+                        языков и точных наук для меня — части одного большого
+                        движения вперёд.
+                    </p>
+                </section>
+
+                <section class="story-section">
+                    <h2>Я не хочу переставать <em>задавать вопросы.</em></h2>
+                    <p>
+                        У меня нет единственного интереса, вокруг которого
+                        должно вращаться всё остальное. Сегодня это может
+                        быть математическая логика или новая технология,
+                        завтра — историческая гипотеза, устройство природы
+                        или совершенно незнакомая область знаний.
+                    </p>
+                    <p>
+                        Я стараюсь сохранять любопытство и не бояться
+                        начинать с нуля. Не каждое увлечение обязано
+                        превращаться в профессию, а не каждый проект —
+                        становиться большим продуктом. Иногда достаточно
+                        самого процесса исследования.
+                    </p>
+                </section>
+            </div>
+        </div>
+
+        <section class="interests-section">
+            <div class="section-heading">
+                <p class="eyebrow">02 / CURRENT INTERESTS</p>
+                <h2>Области, в которых<br />я <em>исследую.</em></h2>
+            </div>
+
+            <div class="interest-list">
+                <a href="/projects/" class="interest-item">
+                    <span class="interest-number">01</span>
+                    <span class="interest-main">
+                        <strong>Computer Science</strong>
+                        <small>Программирование, алгоритмы, AI и инженерия ПО</small>
+                    </span>
+                    <span class="interest-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="/knowledge/" class="interest-item">
+                    <span class="interest-number">02</span>
+                    <span class="interest-main">
+                        <strong>Mathematics & Science</strong>
+                        <small>Математика, логика, физика и химия</small>
+                    </span>
+                    <span class="interest-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="/languages/" class="interest-item">
+                    <span class="interest-number">03</span>
+                    <span class="interest-main">
+                        <strong>Languages & Culture</strong>
+                        <small>Английский, японский и новые культурные контексты</small>
+                    </span>
+                    <span class="interest-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="/journal/" class="interest-item">
+                    <span class="interest-number">04</span>
+                    <span class="interest-main">
+                        <strong>History & Ideas</strong>
+                        <small>История, общество, наблюдения и альтернативные сценарии</small>
+                    </span>
+                    <span class="interest-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="now-section">
+            <div>
+                <p class="eyebrow">03 / RIGHT NOW</p>
+                <h2>Сейчас я...</h2>
+            </div>
+            <div class="now-copy">
+                <p>
+                    Учусь, пишу код, изучаю языки и постепенно углубляюсь
+                    в математические основы информатики. Пытаюсь лучше
+                    понимать не только инструменты, которыми пользуюсь,
+                    но и идеи, лежащие в их основе.
+                </p>
+                <p>
+                    Этот список будет меняться. В этом, пожалуй,
+                    и заключается смысл личного архива.
+                </p>
+            </div>
+        </section>
+
+        <footer class="closing">
+            <p class="eyebrow">A NOTE TO MY FUTURE SELF</p>
+            <p class="closing-quote">
+                Мир слишком интересен,<br />
+                чтобы перестать <em>исследовать.</em>
+            </p>
+            <a href="/journal/" class="text-link">
+                Заглянуть в мои записи <span aria-hidden="true">↗</span>
+            </a>
+        </footer>
+    </article>
+</Layout>
+
+<style>
+    .about-page {
+        --about-line: var(--color-border);
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 82px 28px 100px;
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(280px, .82fr);
+        align-items: center;
+        gap: clamp(42px, 8vw, 100px);
+        padding-bottom: 88px;
+    }
+
+    .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: .16em;
+    }
+
+    .eyebrow-line {
+        width: 22px;
+        height: 1px;
+        background: var(--color-accent);
+    }
+
+    .eyebrow-index {
+        margin-left: auto;
+        letter-spacing: .08em;
+    }
+
+    .hero h1 {
+        margin: 36px 0 28px;
+        font: 400 clamp(64px, 8.5vw, 100px)/.94 var(--font-serif);
+        letter-spacing: -.065em;
+    }
+
+    .hero h1 em,
+    .story-section h2 em,
+    .section-heading h2 em,
+    .closing-quote em {
+        color: var(--color-accent);
+        font-weight: 400;
+    }
+
+    .hero-lead {
+        max-width: 460px;
+        margin: 0 0 18px;
+        color: var(--color-text);
+        font: 400 clamp(18px, 2.2vw, 22px)/1.65 var(--font-serif);
+    }
+
+    .hero-description {
+        max-width: 480px;
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 13px;
+        margin-top: 30px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #b9a58c;
+        color: var(--color-text);
+        font-size: 11px;
+        text-decoration: none;
+        transition: color .2s ease, gap .2s ease;
+    }
+
+    .text-link:hover {
+        gap: 19px;
+        color: var(--color-accent);
+    }
+
+    .portrait {
+        width: 100%;
+        max-width: 390px;
+        margin: 0 0 0 auto;
+    }
+
+    .portrait-frame {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 4 / 5;
+        background: #e8e2d9;
+    }
+
+    .portrait-frame::after {
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgb(255 255 255 / 35%);
+        content: '';
+        pointer-events: none;
+    }
+
+    .portrait-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 38%;
+    }
+
+    .portrait figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 13px;
+        color: var(--color-muted);
+        font-size: 8px;
+        letter-spacing: .13em;
+    }
+
+    .page-divider {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 15px 0;
+        border-top: 1px solid var(--about-line);
+        border-bottom: 1px solid var(--about-line);
+        color: var(--color-muted);
+        font-size: 8px;
+        letter-spacing: .14em;
+    }
+
+    .story {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: clamp(36px, 8vw, 100px);
+        padding: 82px 0 100px;
+    }
+
+    .story-aside {
+        align-self: start;
+        position: sticky;
+        top: 40px;
+    }
+
+    .aside-note {
+        max-width: 170px;
+        margin-top: 22px;
+        color: var(--color-muted);
+        font: italic 15px/1.8 var(--font-serif);
+    }
+
+    .story-section {
+        padding: 0 0 45px;
+        margin-bottom: 45px;
+        border-bottom: 1px solid var(--about-line);
+    }
+
+    .story-section:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .story-section h2,
+    .section-heading h2,
+    .now-section h2 {
+        margin: 0 0 22px;
+        font: 400 clamp(28px, 4vw, 38px)/1.2 var(--font-serif);
+        letter-spacing: -.035em;
+    }
+
+    .story-section p,
+    .now-copy p {
+        max-width: 650px;
+        margin: 0 0 17px;
+        color: var(--color-muted);
+        font-size: 13px;
+        line-height: 2.05;
+    }
+
+    .story-section p:last-child,
+    .now-copy p:last-child {
+        margin-bottom: 0;
+    }
+
+    .interests-section {
+        padding: 75px 0 90px;
+        border-top: 1px solid var(--about-line);
+        border-bottom: 1px solid var(--about-line);
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+        margin: 0;
+        font-size: clamp(34px, 5vw, 48px);
+    }
+
+    .interest-list {
+        border-top: 1px solid var(--about-line);
+    }
+
+    .interest-item {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) 24px;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 8px;
+        border-bottom: 1px solid var(--about-line);
+        text-decoration: none;
+        transition: padding .2s ease, color .2s ease;
+    }
+
+    .interest-item:hover {
+        padding-inline: 15px;
+        color: var(--color-accent);
+    }
+
+    .interest-number {
+        color: var(--color-muted);
+        font: 400 13px var(--font-serif);
+    }
+
+    .interest-main {
+        display: grid;
+        gap: 6px;
+    }
+
+    .interest-main strong {
+        font: 400 20px var(--font-serif);
+    }
+
+    .interest-main small {
+        color: var(--color-muted);
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .interest-arrow {
+        color: var(--color-accent);
+        opacity: 0;
+        transition: opacity .2s ease;
+    }
+
+    .interest-item:hover .interest-arrow {
+        opacity: 1;
+    }
+
+    .now-section {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 50px;
+        padding: 82px 0;
+        border-bottom: 1px solid var(--about-line);
+    }
+
+    .now-section h2 {
+        margin-top: 26px;
+        margin-bottom: 0;
+    }
+
+    .now-copy {
+        padding-top: 25px;
+    }
+
+    .closing {
+        padding: 78px 0 0;
+    }
+
+    .closing-quote {
+        margin: 26px 0 0;
+        font: 400 clamp(34px, 5.5vw, 54px)/1.35 var(--font-serif);
+        letter-spacing: -.035em;
+    }
+
+    .closing .text-link {
+        margin-top: 34px;
+    }
+
+    @media (max-width: 760px) {
+        .about-page {
+            padding: 58px 8px 70px;
+        }
+
+        .hero {
+            grid-template-columns: 1fr;
+            gap: 42px;
+            padding-bottom: 62px;
+        }
+
+        .hero-copy {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            margin-top: 28px;
+            font-size: clamp(62px, 13vw, 86px);
+        }
+
+        .portrait {
+            width: min(100%, 440px);
+            margin: 0 auto;
+        }
+
+        .story {
+            grid-template-columns: 1fr;
+            gap: 34px;
+            padding: 60px 0 70px;
+        }
+
+        .story-aside {
+            position: static;
+        }
+
+        .aside-note {
+            max-width: 360px;
+            margin-top: 12px;
+        }
+
+        .section-heading {
+            display: block;
+        }
+
+        .section-heading h2 {
+            margin-top: 24px;
+        }
+
+        .now-section {
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 62px 0;
+        }
+
+        .now-section h2 {
+            margin-top: 20px;
+        }
+
+        .now-copy {
+            padding-top: 15px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .page-divider {
+            font-size: 7px;
+        }
+
+        .interest-item {
+            grid-template-columns: 28px minmax(0, 1fr) 16px;
+            gap: 10px;
+            padding: 18px 2px;
+        }
+
+        .interest-main strong {
+            font-size: 18px;
+        }
+
+        .interest-main small {
+            font-size: 10px;
+        }
+
+        .portrait figcaption {
+            font-size: 7px;
+        }
+
+        .closing-quote {
+            font-size: 34px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .text-link,
+        .interest-item,
+        .interest-arrow {
+            transition: none;
+        }
+    }
+</style>

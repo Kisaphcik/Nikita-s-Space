@@ -1,0 +1,84 @@
+---
+const navigation = [
+    { label: 'Обо мне', href: '/about/' },
+    { label: 'Дневник', href: '/journal/' },
+    { label: 'Проекты', href: '/projects/' },
+    { label: 'Достижения', href: '/milestones/' },
+    { label: 'Цели', href: '/goals/' },
+    { label: 'Знания', href: '/knowledge/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header">
+    <a href="/" class="brand" aria-label="Nikita's Space — главная">
+        <span class="brand-name">NIKITA’S SPACE</span>
+        <span class="brand-description">PERSONAL DIGITAL ARCHIVE</span>
+    </a>
+
+    <nav class="navigation" id="primary-navigation" aria-label="Основная навигация">
+        {navigation.map((item) => {
+            const isActive = currentPath === item.href || currentPath.startsWith(item.href);
+            return (
+                <a href={item.href} class:list={['nav-link', { active: isActive }]} aria-current={isActive ? 'page' : undefined}>
+                    {item.label}
+                </a>
+            );
+        })}
+    </nav>
+
+    <div class="header-meta">
+        <span class="status-indicator" aria-hidden="true"></span>
+        <span class="status-label">PRIVATE SPACE</span>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-navigation" aria-expanded="false">
+            <span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<script>
+    const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+    const navigationElement = document.querySelector<HTMLElement>('#primary-navigation');
+
+    menuToggle?.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Открыть меню' : 'Закрыть меню');
+        navigationElement?.classList.toggle('is-open', !isOpen);
+    });
+
+    navigationElement?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            menuToggle?.setAttribute('aria-expanded', 'false');
+            menuToggle?.setAttribute('aria-label', 'Открыть меню');
+            navigationElement.classList.remove('is-open');
+        });
+    });
+</script>
+
+<style>
+    .header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 88px; border-bottom: 1px solid var(--color-border); }
+    .brand { display: flex; flex: 0 0 auto; flex-direction: column; gap: 5px; text-decoration: none; }
+    .brand-name { color: var(--color-text); font-family: var(--font-sans); font-size: 13px; font-weight: 650; letter-spacing: .13em; }
+    .brand-description { color: var(--color-muted); font-size: 9px; letter-spacing: .12em; }
+    .navigation { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+    .nav-link { position: relative; padding: 8px 0; color: var(--color-muted); font-size: 12px; text-decoration: none; transition: color 180ms ease; }
+    .nav-link:hover, .nav-link.active { color: var(--color-text); }
+    .nav-link.active::after { position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--color-accent); content: ''; }
+    .header-meta { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; color: var(--color-muted); font-size: 9px; letter-spacing: .1em; }
+    .status-indicator { width: 6px; height: 6px; border-radius: 50%; background: #849477; }
+    .menu-toggle { display: none; width: 38px; height: 38px; padding: 10px 8px; border: 1px solid var(--color-border); border-radius: 50%; background: transparent; cursor: pointer; }
+    .menu-toggle span { display: block; width: 100%; height: 1px; margin: 5px 0; background: var(--color-text); }
+    @media (max-width: 900px) {
+        .header { min-height: 76px; flex-wrap: wrap; gap: 0; padding: 18px 0; }
+        .header-meta { margin-left: auto; }
+        .menu-toggle { display: block; }
+        .navigation { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 18px 0 4px; }
+        .navigation.is-open { display: flex; }
+        .nav-link { padding: 13px 0; border-top: 1px solid var(--color-border); }
+        .nav-link.active::after { display: none; }
+    }
+    @media (max-width: 390px) { .status-label { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .nav-link { transition: none; } }
+</style>

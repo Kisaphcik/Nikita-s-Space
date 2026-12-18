@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const goals = [
+    {
+        category: 'COMPUTER SCIENCE',
+        title: 'Углубиться в Computer Science',
+        description: 'Алгоритмы, архитектура программ, искусственный интеллект и фундаментальные основы вычислений.',
+    },
+    {
+        category: 'MATHEMATICS',
+        title: 'Стать сильнее в математике',
+        description: 'Математический анализ, дискретная математика, логика и формальные доказательства.',
+    },
+    {
+        category: 'RESEARCH',
+        title: 'Развиваться как исследователь',
+        description: 'Самостоятельно ставить вопросы, изучать литературу, проверять гипотезы и работать с непростыми задачами.',
+    },
+    {
+        category: 'ENGINEERING',
+        title: 'Доводить идеи до результата',
+        description: 'Создавать меньше незаконченных экспериментов и больше небольших, но действительно работающих проектов.',
+    },
+    {
+        category: 'LANGUAGES',
+        title: 'Открывать новые языки и культуры',
+        description: 'Продолжать изучать английский и японский и расширять международный академический кругозор.',
+    },
+];
+---
+
+<Layout title="Цели и планы" description="Направления, в которых я хочу развиваться и двигаться дальше.">
+    <section class="page">
+        <p class="eyebrow">DIRECTION / NOT DESTINATION</p>
+        <h1>Впереди ещё<br /><em>много интересного.</em></h1>
+        <p class="lead">Это не жёсткий список обещаний и дедлайнов. Скорее ориентиры, которые помогают не терять направление, оставаться любознательным и постепенно превращать интерес в знания и реальные результаты.</p>
+        <div class="goals">
+            {goals.map((goal, index) => (
+                <article class="goal">
+                    <span class="number">0{index + 1} / {goal.category}</span>
+                    <h2>{goal.title}</h2>
+                    <p>{goal.description}</p>
+                </article>
+            ))}
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .page { max-width: 860px; margin: auto; padding: 100px 24px 20px; }
+    .eyebrow, .number { color: var(--color-muted); font-size: 10px; letter-spacing: .13em; }
+    h1 { max-width: 700px; margin: 28px 0; font: 400 clamp(44px, 8vw, 72px)/1.1 var(--font-serif); letter-spacing: -.04em; }
+    h1 em { color: var(--color-accent); font-weight: 400; }
+    .lead { max-width: 650px; color: var(--color-muted); font-size: 15px; line-height: 1.9; }
+    .goals { margin-top: 64px; }
+    .goal { padding: 26px 0; border-top: 1px solid var(--color-border); }
+    h2 { margin: 14px 0 8px; font: 400 28px var(--font-serif); }
+    .goal p { max-width: 650px; margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.9; }
+    @media (max-width: 600px) { .page { padding: 64px 8px 10px; } }
+</style>

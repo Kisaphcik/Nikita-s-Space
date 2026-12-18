@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const topics = [
+    { name: 'Математика', description: 'Анализ, алгебра, дискретная математика и логика.' },
+    { name: 'Программирование', description: 'Языки, алгоритмы, архитектура и инженерные заметки.' },
+    { name: 'Физика', description: 'Фундаментальные законы, модели и интересные задачи.' },
+    { name: 'Искусственная жизнь', description: 'Клеточные автоматы, эмерджентность и вычислительные эксперименты.' },
+];
+---
+
+<Layout title="Знания" description="Учебные и научные заметки по математике, программированию и физике.">
+    <section class="page">
+        <p class="eyebrow">KNOWLEDGE ARCHIVE</p>
+        <h1>Понимать, а не просто <em>знать.</em></h1>
+        <p class="lead">Конспекты, объяснения, вопросы и связи между идеями. Моя личная база знаний, которая будет расти вместе со мной.</p>
+        <div class="topics">
+            {topics.map((topic, index) => (
+                <article class="topic">
+                    <span class="number">0{index + 1}</span>
+                    <div><h2>{topic.name}</h2><p>{topic.description}</p></div>
+                    <span class="arrow">↗</span>
+                </article>
+            ))}
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .page { max-width: 860px; margin: auto; padding: 100px 24px 20px; }
+    .eyebrow, .number { color: var(--color-muted); font-size: 10px; letter-spacing: .13em; }
+    h1 { max-width: 760px; margin: 28px 0; font: 400 clamp(44px, 8vw, 72px)/1.1 var(--font-serif); letter-spacing: -.04em; }
+    h1 em { color: var(--color-accent); }
+    .lead { max-width: 620px; color: var(--color-muted); font-size: 16px; line-height: 1.9; }
+    .topics { margin-top: 64px; }
+    .topic { display: grid; grid-template-columns: 40px 1fr 20px; gap: 18px; align-items: start; padding: 24px 0; border-top: 1px solid var(--color-border); }
+    h2 { margin: 0 0 8px; font: 400 27px var(--font-serif); }
+    .topic p { margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.8; }
+    .arrow { color: var(--color-accent); }
+    @media (max-width: 600px) { .page { padding: 64px 0 10px; } .topic { grid-template-columns: 28px 1fr 16px; gap: 12px; } }
+</style>

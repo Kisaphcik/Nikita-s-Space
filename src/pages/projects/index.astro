@@ -1,0 +1,300 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const projects = [
+    {
+        number: '01',
+        name: 'NEXUS',
+        category: 'PERSONAL TOOL · PYTHON',
+        status: 'В разработке',
+        description: 'Персональный Telegram-бот для организации повседневной жизни. Привычки, задачи, фокус-сессии, заметки и небольшая аналитика — в одном месте.',
+        note: 'Идея — сделать инструмент, которым действительно хочется пользоваться каждый день.',
+    },
+    {
+        number: '02',
+        name: 'TutorLib',
+        category: 'EDUCATIONAL PROJECT · PYTHON',
+        status: 'Эксперимент',
+        description: 'Проект образовательной платформы на Python с FastAPI. Исследую устройство серверных приложений, API и то, как технологии могут помогать в обучении.',
+        note: 'Стек и архитектура — часть самого процесса изучения.',
+    },
+    {
+        number: '03',
+        name: 'Nikita’s Space',
+        category: 'PERSONAL WEBSITE · ASTRO',
+        status: 'Развивается',
+        description: 'Мой цифровой архив: место для проектов, заметок, интересов, мыслей и наблюдений. Сайт постепенно растёт вместе со мной.',
+        note: 'Создан как личное пространство, которое можно развивать годами.',
+    },
+];
+---
+
+<Layout
+    title="Проекты"
+    description="Личные и учебные проекты Никиты: NEXUS, TutorLib и Nikita’s Space."
+>
+    <div class="projects-page">
+        <header class="intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span> PROJECTS / EXPERIMENTS</p>
+            <h1>Не только идеи.<br /><em>Путь к их реализации.</em></h1>
+            <p class="intro-copy">
+                Здесь собраны вещи, которые я создаю и развиваю: личные инструменты,
+                образовательные проекты и эксперименты. Не идеальное портфолио,
+                а честный снимок того, над чем я работаю.
+            </p>
+        </header>
+
+        <section class="section" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / SELECTED WORK</p>
+                    <h2 id="projects-title">Что я <em>создаю.</em></h2>
+                </div>
+                <p class="section-note">Личные проекты, учебные работы<br />и технические эксперименты.</p>
+            </div>
+
+            <div class="project-list">
+                {projects.map((project) => (
+                    <article class="project">
+                        <div class="project-topline">
+                            <span class="project-number">{project.number}</span>
+                            <span class="project-category">{project.category}</span>
+                            <span class="project-status">{project.status}</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>{project.name}</h3>
+                            <div class="project-description">
+                                <p>{project.description}</p>
+                                <p class="project-note">{project.note}</p>
+                            </div>
+                        </div>
+                    </article>
+                ))}
+            </div>
+
+            <a class="quiet-link" href="https://github.com/Kisaphcik" target="_blank" rel="noopener noreferrer">
+                Смотреть исходный код на GitHub <span aria-hidden="true">↗</span>
+            </a>
+        </section>
+
+        <section class="social-section" aria-labelledby="social-title">
+            <p class="eyebrow">02 / ELSEWHERE</p>
+            <h2 id="social-title">Можно найти меня <em>здесь.</em></h2>
+            <p>Иногда делюсь мыслями, заметками и тем, что происходит за пределами проектов.</p>
+            <div class="social-links">
+                <a href="https://t.me/PewXDPew" target="_blank" rel="noopener noreferrer">
+                    <span>Telegram</span><span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://www.instagram.com/nikkthers/" target="_blank" rel="noopener noreferrer">
+                    <span>Instagram</span><span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</Layout>
+
+<style>
+    .projects-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 88px 24px 100px;
+    }
+
+    .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: .16em;
+    }
+
+    .eyebrow-line {
+        width: 22px;
+        height: 1px;
+        background: var(--color-accent);
+    }
+
+    .intro {
+        max-width: 760px;
+        padding-bottom: 82px;
+    }
+
+    .intro h1 {
+        margin: 34px 0 25px;
+        font: 400 clamp(48px, 7.5vw, 82px)/1.08 var(--font-serif);
+        letter-spacing: -.055em;
+    }
+
+    .intro h1 em,
+    .section-heading h2 em,
+    .social-section h2 em {
+        color: var(--color-accent);
+        font-weight: 400;
+    }
+
+    .intro-copy {
+        max-width: 600px;
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .section {
+        padding: 70px 0 78px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 30px;
+        margin-bottom: 45px;
+    }
+
+    .section-heading h2,
+    .social-section h2 {
+        margin: 23px 0 0;
+        font: 400 clamp(34px, 5vw, 50px)/1.2 var(--font-serif);
+        letter-spacing: -.04em;
+    }
+
+    .section-note {
+        margin: 0 0 5px;
+        color: var(--color-muted);
+        font: italic 14px/1.7 var(--font-serif);
+        text-align: right;
+    }
+
+    .project-list {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .project {
+        padding: 25px 0 30px;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .project-topline {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: var(--color-muted);
+        font-size: 8px;
+        letter-spacing: .13em;
+    }
+
+    .project-number {
+        color: var(--color-accent);
+        font: 400 13px var(--font-serif);
+    }
+
+    .project-category {
+        flex: 1;
+    }
+
+    .project-status {
+        padding: 5px 8px;
+        border: 1px solid var(--color-border);
+        letter-spacing: .06em;
+    }
+
+    .project-body {
+        display: grid;
+        grid-template-columns: minmax(200px, .8fr) minmax(0, 1.2fr);
+        gap: 45px;
+        margin-top: 18px;
+    }
+
+    .project h3 {
+        margin: 0;
+        font: 400 clamp(25px, 3.5vw, 34px)/1.2 var(--font-serif);
+    }
+
+    .project-description p {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .project-description .project-note {
+        margin-top: 10px;
+        color: var(--color-text);
+        font: italic 13px/1.7 var(--font-serif);
+    }
+
+    .quiet-link {
+        display: inline-flex;
+        gap: 12px;
+        margin-top: 25px;
+        color: var(--color-text);
+        font-size: 11px;
+        text-decoration: none;
+        border-bottom: 1px solid #b9a58c;
+        padding-bottom: 7px;
+    }
+
+    .quiet-link span,
+    .social-links a span:last-child {
+        color: var(--color-accent);
+    }
+
+    .social-section {
+        padding: 65px 0 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .social-section > p:not(.eyebrow) {
+        max-width: 510px;
+        margin: 16px 0 0;
+        color: var(--color-muted);
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 28px;
+        margin-top: 25px;
+    }
+
+    .social-links a {
+        display: inline-flex;
+        gap: 24px;
+        padding-bottom: 8px;
+        color: var(--color-text);
+        border-bottom: 1px solid var(--color-border);
+        font-size: 12px;
+        text-decoration: none;
+        transition: border-color .2s ease;
+    }
+
+    .social-links a:hover {
+        border-color: var(--color-accent);
+    }
+
+    @media (max-width: 700px) {
+        .projects-page { padding: 62px 8px 75px; }
+        .intro { padding-bottom: 60px; }
+        .section { padding: 58px 0 62px; }
+        .section-heading { display: block; margin-bottom: 32px; }
+        .section-note { margin-top: 14px; text-align: left; }
+        .project-body { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    @media (max-width: 460px) {
+        .project-topline { flex-wrap: wrap; gap: 9px; }
+        .project-category { min-width: 150px; }
+        .project-status { margin-left: 28px; }
+        .social-links { flex-wrap: wrap; gap: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .social-links a { transition: none; }
+    }
+</style>

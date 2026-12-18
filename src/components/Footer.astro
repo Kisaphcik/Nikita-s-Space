@@ -1,0 +1,51 @@
+<footer class="footer">
+    <a class="footer-brand" href="/">NIKITA’S SPACE</a>
+    <p class="footer-note">A personal archive of thoughts, projects and discoveries.</p>
+    <span class="footer-copy">© {new Date().getFullYear()} · MADE WITH CURIOSITY</span>
+</footer>
+
+<style>
+    .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 26px 0 32px;
+        margin-top: 80px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .footer-brand {
+        color: var(--color-text);
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+    }
+
+    .footer-note,
+    .footer-copy {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .footer-copy {
+        letter-spacing: 0.08em;
+        text-align: right;
+    }
+
+    @media (max-width: 650px) {
+        .footer {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 48px;
+        }
+
+        .footer-copy {
+            text-align: left;
+        }
+    }
+</style>

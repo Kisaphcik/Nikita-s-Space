@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const interests = [
+    { number: '01', title: 'Программирование', text: 'Создание инструментов, эксперименты с языками и архитектурой программ.' },
+    { number: '02', title: 'Математика и физика', text: 'Идеи, модели и попытки понять фундаментальные закономерности.' },
+    { number: '03', title: 'Языки и культуры', text: 'Английский, японский и новые способы смотреть на мир.' },
+    { number: '04', title: 'Искусственный интеллект', text: 'Машинное обучение, интеллектуальные системы и Artificial Life.' },
+];
+---
+
+<Layout title="Интересы" description="Темы, к которым я постоянно возвращаюсь.">
+    <section class="page">
+        <p class="eyebrow">CURIOSITY INDEX</p>
+        <h1>То, что меня <em>увлекает.</em></h1>
+        <p class="lead">Интересы не обязаны быть аккуратными категориями. Это скорее карта направлений, между которыми я постоянно перемещаюсь.</p>
+        <div class="list">
+            {interests.map((item) => (
+                <article class="item">
+                    <span>{item.number}</span>
+                    <div><h2>{item.title}</h2><p>{item.text}</p></div>
+                </article>
+            ))}
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .page { max-width: 860px; margin: auto; padding: 100px 24px 20px; }
+    .eyebrow, .item > span { color: var(--color-muted); font-size: 10px; letter-spacing: .13em; }
+    h1 { max-width: 700px; margin: 28px 0; font: 400 clamp(44px, 8vw, 72px)/1.1 var(--font-serif); letter-spacing: -.04em; }
+    h1 em { color: var(--color-accent); }
+    .lead { max-width: 620px; color: var(--color-muted); font-size: 16px; line-height: 1.9; }
+    .list { margin-top: 64px; }
+    .item { display: grid; grid-template-columns: 55px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--color-border); }
+    h2 { margin: 0 0 8px; font: 400 27px var(--font-serif); }
+    .item p { margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.8; }
+    @media (max-width: 600px) { .page { padding: 64px 0 10px; } .item { grid-template-columns: 34px 1fr; gap: 12px; } }
+</style>
