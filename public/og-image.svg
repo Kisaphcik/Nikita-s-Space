@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f6f2"/>
+<rect x="54" y="54" width="1092" height="522" rx="8" fill="#fcfbf8" stroke="#e7e3dc"/>
+<path d="M155 150h54" stroke="#9b8063" stroke-width="3"/>
+<text x="155" y="205" fill="#817d74" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">PERSONAL DIGITAL ARCHIVE</text>
+<text x="150" y="340" fill="#292822" font-family="Georgia,serif" font-size="82">Nikita's Space</text>
+<text x="155" y="405" fill="#817d74" font-family="Arial,sans-serif" font-size="28">Знания, проекты, мысли и открытия.</text>
+<text x="155" y="510" fill="#9b8063" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">BLOG.N-KISAPOV.RU</text>
+<circle cx="1000" cy="210" r="82" fill="none" stroke="#e7e3dc" stroke-width="2"/>
+<path d="M1000 112 C1003 185 1007 190 1080 193 C1007 196 1003 201 1000 274 C997 201 993 196 920 193 C993 190 997 185 1000 112Z" fill="#9b8063"/>
+</svg>
