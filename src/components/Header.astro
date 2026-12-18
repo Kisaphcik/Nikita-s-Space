@@ -1,19 +1,19 @@
 ---
 const navigation = [
-    { label: 'Обо мне', href: `${import.meta.env.BASE_URL}/about/` },
-    { label: 'Дневник', href: `${import.meta.env.BASE_URL}/journal/` },
-    { label: 'Проекты', href: `${import.meta.env.BASE_URL}/projects/` },
-    { label: 'Достижения', href: `${import.meta.env.BASE_URL}/milestones/` },
-    { label: 'Цели', href: `${import.meta.env.BASE_URL}/goals/` },
-    { label: 'Знания', href: `${import.meta.env.BASE_URL}/knowledge/` },
+    { label: 'Обо мне', href: `${import.meta.env.BASE_URL}about/` },
+    { label: 'Дневник', href: `${import.meta.env.BASE_URL}journal/` },
+    { label: 'Проекты', href: `${import.meta.env.BASE_URL}projects/` },
+    { label: 'Достижения', href: `${import.meta.env.BASE_URL}milestones/` },
+    { label: 'Цели', href: `${import.meta.env.BASE_URL}goals/` },
+    { label: 'Знания', href: `${import.meta.env.BASE_URL}knowledge/` },
 ];
 
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="header">
-    <a href={`${import.meta.env.BASE_URL}/`} class="brand" aria-label="Nikita's Space — главная">
-        <img class="brand-icon" src={`${import.meta.env.BASE_URL}/logo.svg`} alt="" aria-hidden="true" />
+    <a href={`${import.meta.env.BASE_URL}`} class="brand" aria-label="Nikita's Space — главная">
+        <img class="brand-icon" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" aria-hidden="true" />
         <span class="brand-copy">
             <span class="brand-name">NIKITA’S SPACE</span>
             <span class="brand-description">PERSONAL DIGITAL ARCHIVE</span>
