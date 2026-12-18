@@ -1,8 +1,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://kisaphcik.github.io",
-  base: "/Nikita-s-Space",
+  site: "https://my.n-kisapov.ru",
+
   devToolbar: {
     enabled: false,
   },
