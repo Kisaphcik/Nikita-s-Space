@@ -1,3 +1,5 @@
+@import 'katex/dist/katex.min.css';
+
 :root {
     color-scheme: light;
     --color-background: #f7f6f2;

@@ -1,41 +1,126 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const topics = [
-    { name: 'Математика', description: 'Анализ, алгебра, дискретная математика и логика.' },
-    { name: 'Программирование', description: 'Языки, алгоритмы, архитектура и инженерные заметки.' },
-    { name: 'Физика', description: 'Фундаментальные законы, модели и интересные задачи.' },
-    { name: 'Искусственная жизнь', description: 'Клеточные автоматы, эмерджентность и вычислительные эксперименты.' },
-];
+const modules = import.meta.glob('../../content/knowledge/**/*.md', { eager: true });
+const notes = Object.entries(modules)
+    .map(([path, module]) => {
+        const data = module as { frontmatter: { title: string; description: string; date: string; category: string; tags?: string[]; draft?: boolean }; url?: string };
+        const slug = path.split('/').pop()?.replace(/\.md$/, '') ?? '';
+        return { ...data.frontmatter, slug };
+    })
+    .filter((note) => !note.draft)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+const categories = [...new Set(notes.map((note) => note.category))];
 ---
 
-<Layout title="Знания" description="Учебные и научные заметки по математике, программированию и физике.">
-    <section class="page">
-        <p class="eyebrow">KNOWLEDGE ARCHIVE</p>
-        <h1>Понимать, а не просто <em>знать.</em></h1>
-        <p class="lead">Конспекты, объяснения, вопросы и связи между идеями. Моя личная база знаний, которая будет расти вместе со мной.</p>
-        <div class="topics">
-            {topics.map((topic, index) => (
-                <article class="topic">
-                    <span class="number">0{index + 1}</span>
-                    <div><h2>{topic.name}</h2><p>{topic.description}</p></div>
-                    <span class="arrow">↗</span>
-                </article>
-            ))}
+<Layout title="База знаний" description="Личная база знаний Никиты: заметки, конспекты и связи между идеями.">
+    <section class="knowledge">
+        <header class="intro">
+            <p class="eyebrow">PERSONAL KNOWLEDGE BASE</p>
+            <h1>Собирать знания.<br /><em>Находить связи.</em></h1>
+            <p class="lead">Мои заметки, конспекты и небольшие исследования. Не энциклопедия, а живущая и постоянно меняющаяся система знаний.</p>
+            <div class="stats">
+                <span><strong>{notes.length.toString().padStart(2, '0')}</strong> ЗАМЕТОК</span>
+                <span><strong>{categories.length.toString().padStart(2, '0')}</strong> ТЕМ</span>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <label class="search">
+                <span aria-hidden="true">⌕</span>
+                <input id="note-search" type="search" placeholder="Найти заметку..." aria-label="Поиск по заметкам" />
+            </label>
+            <div class="filters" aria-label="Фильтр по темам">
+                <button class="filter active" data-category="all" type="button">Все</button>
+                {categories.map((category) => <button class="filter" data-category={category} type="button">{category}</button>)}
+            </div>
         </div>
+
+        <div class="notes" id="notes-list">
+            {notes.map((note, index) => (
+                <a class="note" href={`${import.meta.env.BASE_URL}knowledge/${note.slug}/`} data-category={note.category} data-search={`${note.title} ${note.description} ${note.category} ${(note.tags ?? []).join(' ')}`.toLowerCase()}>
+                    <span class="note-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="note-body">
+                        <span class="note-meta">{note.category} · {new Date(note.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
+                        <strong>{note.title}</strong>
+                        <span class="note-description">{note.description}</span>
+                        <span class="tags">{(note.tags ?? []).map((tag) => <span class="tag">#{tag}</span>)}</span>
+                    </span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            ))}
+            <p class="empty" id="empty-state" hidden>Ничего не найдено. Попробуй изменить запрос или тему.</p>
+        </div>
+        <p class="footnote">Заметки написаны в Markdown и хранятся в репозитории сайта.</p>
     </section>
 </Layout>
 
+<script>
+    const search = document.querySelector<HTMLInputElement>('#note-search');
+    const filters = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>('.note')];
+    const empty = document.querySelector<HTMLElement>('#empty-state');
+    let activeCategory = 'all';
+
+    function updateNotes() {
+        const query = search?.value.trim().toLowerCase() ?? '';
+        let visible = 0;
+        cards.forEach((card) => {
+            const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+            const matchesQuery = (card.dataset.search ?? '').includes(query);
+            const show = matchesCategory && matchesQuery;
+            card.hidden = !show;
+            if (show) visible++;
+        });
+        if (empty) empty.hidden = visible !== 0;
+    }
+
+    filters.forEach((button) => button.addEventListener('click', () => {
+        activeCategory = button.dataset.category ?? 'all';
+        filters.forEach((item) => item.classList.toggle('active', item === button));
+        updateNotes();
+    }));
+    search?.addEventListener('input', updateNotes);
+</script>
+
 <style>
-    .page { max-width: 860px; margin: auto; padding: 100px 24px 20px; }
-    .eyebrow, .number { color: var(--color-muted); font-size: 10px; letter-spacing: .13em; }
-    h1 { max-width: 760px; margin: 28px 0; font: 400 clamp(44px, 8vw, 72px)/1.1 var(--font-serif); letter-spacing: -.04em; }
-    h1 em { color: var(--color-accent); }
-    .lead { max-width: 620px; color: var(--color-muted); font-size: 16px; line-height: 1.9; }
-    .topics { margin-top: 64px; }
-    .topic { display: grid; grid-template-columns: 40px 1fr 20px; gap: 18px; align-items: start; padding: 24px 0; border-top: 1px solid var(--color-border); }
-    h2 { margin: 0 0 8px; font: 400 27px var(--font-serif); }
-    .topic p { margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.8; }
-    .arrow { color: var(--color-accent); }
-    @media (max-width: 600px) { .page { padding: 64px 0 10px; } .topic { grid-template-columns: 28px 1fr 16px; gap: 12px; } }
+    .knowledge { max-width: 900px; margin: auto; padding: 82px 24px 30px; }
+    .eyebrow { margin: 0; color: var(--color-muted); font-size: 9px; font-weight: 600; letter-spacing: .16em; }
+    h1 { margin: 30px 0 24px; font: 400 clamp(46px, 8vw, 76px)/1.08 var(--font-serif); letter-spacing: -.05em; }
+    h1 em { color: var(--color-accent); font-weight: 400; }
+    .lead { max-width: 620px; color: var(--color-muted); font: 400 17px/1.85 var(--font-serif); }
+    .stats { display: flex; gap: 34px; margin-top: 36px; }
+    .stats span { display: grid; gap: 5px; color: var(--color-muted); font-size: 8px; letter-spacing: .13em; }
+    .stats strong { color: var(--color-text); font: 400 25px var(--font-serif); letter-spacing: 0; }
+    .toolbar { display: grid; gap: 18px; margin-top: 72px; padding: 18px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+    .search { display: flex; align-items: center; gap: 12px; color: var(--color-muted); }
+    .search > span { font-size: 24px; }
+    .search input { width: 100%; padding: 8px 0; border: 0; outline: 0; background: transparent; color: var(--color-text); font: 400 14px var(--font-sans); }
+    .search input::placeholder { color: var(--color-muted); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { padding: 7px 12px; border: 1px solid var(--color-border); border-radius: 30px; background: transparent; color: var(--color-muted); font: 400 10px var(--font-sans); cursor: pointer; transition: .2s ease; }
+    .filter:hover, .filter.active { border-color: var(--color-accent); color: var(--color-text); background: #eee9e1; }
+    .notes { border-bottom: 1px solid var(--color-border); }
+    .note { display: grid; grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 18px; padding: 25px 8px; border-top: 1px solid var(--color-border); text-decoration: none; transition: padding .2s ease, color .2s ease; }
+    .note:hover { padding-inline: 15px; color: var(--color-accent); }
+    .note[hidden] { display: none; }
+    .note-index { padding-top: 3px; color: var(--color-muted); font: 400 13px var(--font-serif); }
+    .note-body { display: grid; gap: 8px; }
+    .note-meta { color: var(--color-muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .note strong { font: 400 23px/1.3 var(--font-serif); }
+    .note-description { color: var(--color-muted); font-size: 12px; line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 2px; }
+    .tag { color: var(--color-accent); font-size: 9px; }
+    .arrow { color: var(--color-accent); opacity: 0; }
+    .note:hover .arrow { opacity: 1; }
+    .empty { padding: 30px 0; color: var(--color-muted); font: italic 16px var(--font-serif); }
+    .footnote { margin-top: 22px; color: var(--color-muted); font-size: 10px; }
+    @media (max-width: 600px) {
+        .knowledge { padding: 60px 0 20px; }
+        .toolbar { margin-top: 50px; }
+        .note { grid-template-columns: 26px minmax(0, 1fr) 14px; gap: 10px; padding: 21px 2px; }
+        .note strong { font-size: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .filter, .note { transition: none; } }
 </style>

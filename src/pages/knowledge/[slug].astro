@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+    const modules = import.meta.glob('../../content/knowledge/**/*.md', { eager: true });
+    return Object.entries(modules).map(([path, module]) => {
+        const data = module as { frontmatter: { draft?: boolean } };
+        return {
+            params: { slug: path.split('/').pop()?.replace(/\.md$/, '') },
+            props: { note: data },
+        };
+    }).filter((page) => !page.props.note.frontmatter.draft);
+}
+
+const { note } = Astro.props as {
+    note: {
+        frontmatter: { title: string; description: string; date: string; category: string; tags?: string[] };
+        Content: any;
+    };
+};
+const { Content } = note;
+const { title, description, date, category, tags = [] } = note.frontmatter;
+---
+
+<Layout title={title} description={description} ogType="article">
+    <article class="article">
+        <a class="back" href={`${import.meta.env.BASE_URL}knowledge/`}>← Все заметки</a>
+        <header class="article-header">
+            <p class="eyebrow">{category} · {new Date(date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+            <h1>{title}</h1>
+            <p class="description">{description}</p>
+            <div class="tags">{tags.map((tag) => <span>#{tag}</span>)}</div>
+        </header>
+        <div class="prose"><Content /></div>
+        <footer class="article-footer">
+            <span>КОНЕЦ ЗАМЕТКИ</span>
+            <a href={`${import.meta.env.BASE_URL}knowledge/`}>Вернуться к базе знаний ↗</a>
+        </footer>
+    </article>
+</Layout>
+
+<style>
+    .article { max-width: 760px; margin: auto; padding: 60px 24px 30px; }
+    .back { color: var(--color-muted); font-size: 11px; text-decoration: none; }
+    .back:hover { color: var(--color-accent); }
+    .article-header { padding: 70px 0 48px; border-bottom: 1px solid var(--color-border); }
+    .eyebrow { color: var(--color-muted); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 24px 0 18px; font: 400 clamp(42px, 7vw, 66px)/1.12 var(--font-serif); letter-spacing: -.045em; }
+    .description { color: var(--color-muted); font: 400 18px/1.8 var(--font-serif); }
+    .tags { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; color: var(--color-accent); font-size: 10px; }
+    .prose { padding: 45px 0 60px; color: var(--color-text); font-size: 14px; line-height: 2; overflow-wrap: anywhere; }
+    .prose :global(h2) { margin: 2em 0 .7em; font: 400 30px/1.3 var(--font-serif); }
+    .prose :global(h3) { margin: 1.8em 0 .6em; font: 400 22px/1.4 var(--font-serif); }
+    .prose :global(p), .prose :global(ul), .prose :global(ol), .prose :global(blockquote) { margin: 0 0 1.35em; }
+    .prose :global(a) { color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .prose :global(blockquote) { padding: 4px 0 4px 20px; border-left: 2px solid var(--color-accent); color: var(--color-muted); font: italic 17px/1.8 var(--font-serif); }
+    .prose :global(code) { padding: 2px 5px; border-radius: 3px; background: #eeeae3; font-size: .9em; }
+    .prose :global(pre) { overflow-x: auto; padding: 18px; border: 1px solid var(--color-border); border-radius: 5px; background: #f0eee9; line-height: 1.7; }
+    .prose :global(pre code) { padding: 0; background: transparent; }
+    .prose :global(img) { height: auto; }
+    .article-footer { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 9px; letter-spacing: .1em; }
+    .article-footer a { color: var(--color-text); text-decoration: none; letter-spacing: 0; }
+    @media (max-width: 600px) { .article { padding: 48px 0 20px; } .article-header { padding: 52px 0 35px; } .article-footer { flex-direction: column; } }
+</style>
